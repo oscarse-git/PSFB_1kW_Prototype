@@ -5385,7 +5385,7 @@
 	(rule_area
 		(polyline
 			(pts
-				(xy 104.14 13.97) (xy 283.21 13.97) (xy 283.21 81.28) (xy 106.68 81.28) (xy 102.87 77.47) (xy 102.87 15.24)
+				(xy 104.14 90.17) (xy 283.21 90.17) (xy 283.21 157.48) (xy 106.68 157.48) (xy 102.87 153.67) (xy 102.87 91.44)
 			)
 			(stroke
 				(width 0)
@@ -5394,7 +5394,7 @@
 			(fill
 				(type none)
 			)
-			(uuid 54f4267b-0424-444f-8318-a5dc15957a61)
+			(uuid 268ffc19-a3df-4c81-aed6-5a2c16206e29)
 		)
 	)
 	(rule_area
@@ -5409,13 +5409,13 @@
 			(fill
 				(type none)
 			)
-			(uuid e324aa9a-82f9-43a2-b8d1-b59d9d6e1085)
+			(uuid 9ac27f20-5de2-434c-b051-09a4abf8bdfa)
 		)
 	)
 	(rule_area
 		(polyline
 			(pts
-				(xy 104.14 90.17) (xy 283.21 90.17) (xy 283.21 157.48) (xy 106.68 157.48) (xy 102.87 153.67) (xy 102.87 91.44)
+				(xy 104.14 13.97) (xy 283.21 13.97) (xy 283.21 81.28) (xy 106.68 81.28) (xy 102.87 77.47) (xy 102.87 15.24)
 			)
 			(stroke
 				(width 0)
@@ -5424,7 +5424,7 @@
 			(fill
 				(type none)
 			)
-			(uuid f3d8c0bb-8d24-4dd3-ac36-fe2b2d5e76a0)
+			(uuid e744bc10-c455-4525-a066-df3f55c3d1a7)
 		)
 	)
 	(netclass_flag ""

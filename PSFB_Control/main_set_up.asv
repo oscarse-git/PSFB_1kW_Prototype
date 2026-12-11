@@ -31,10 +31,12 @@ alpha = (Vmax_bat - Vmin_bat) / (SOC_max - SOC_min); % we asume OCV and SOC rela
 
 %% PSFB Parameters
 
-Vmas_psfb = 100;
+Vmax_psfb = 100;
 P_psfb = 1e3;
 
-C_output = 450e-6;
+C_out = 450e-6;
+L_out = 0;
+R_out = 1e-3;
 
 Imax_psfb = P_psfb / Vmax_bat;
 if Imax_psfb > Ichr_bat
@@ -44,4 +46,26 @@ else
 end
 
 
+%% Plant Parameters
 
+a = Capacity_bat * C1_bat * R1_bat;
+b = Capacity_bat;
+c = Capacity_bat * C1_bat * R1_bat * R0_bat;
+d = Capacity_bat * R0_bat + Capacity_bat * R1_bat + alpha * C1_bat * R1_bat;
+e = alpha;
+
+
+s = tf('s');
+
+Gl = 1 / (R_out + L_out * s);
+Gc = 1 / (C_out * s);
+Gb = (a*s^2 + b*s) / (c*s^2 + d*s + e);
+Vmin = 
+
+Gl.InputName = 'e_L';
+Gl.OutputName = 'Ipsfb';
+
+Gc.InputName = 'e_C';
+Gc.OutputName = 'Vb';
+
+Gb.InputName = ''

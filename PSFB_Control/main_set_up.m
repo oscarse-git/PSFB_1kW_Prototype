@@ -53,3 +53,64 @@ b = Capacity_bat;
 c = Capacity_bat * C1_bat * R1_bat * R0_bat;
 d = Capacity_bat * R0_bat + Capacity_bat * R1_bat + alpha * C1_bat * R1_bat;
 e = alpha;
+
+%% Bode of the Plant
+s = tf('s');
+
+Gd = tf(Vmax_psfb);
+Gl = 1 / (R_out + L_out * s);
+Gc = 1 / (C_out * s);
+Gb = (a*s^2 + b*s) / (c*s^2 + d*s + e);
+
+
+Gd.InputName  = 'Duty';
+Gd.OutputName = 'Vpsfb';
+
+Gl.InputName = 'e_L';
+Gl.OutputName = 'Ipsfb';
+
+Gc.InputName = 'e_C';
+Gc.OutputName = 'Vb';
+
+Gb.InputName = 'e_B';
+Gb.OutputName = 'Ib';
+
+S1 = sumblk('e_L = Vpsfb - Vb');
+S2 = sumblk('e_C = Ipsfb - Ib');
+S3 = sumblk('e_B = Vb - Vmin');
+
+
+G_complete = connect(Gd, Gl, Gc, Gb, S1, S2, S3, ...
+                     {'Duty','Vmin'}, {'Vb','Ib'});
+
+[A,B,C,D] = ssdata(ss(G_complete));
+Vmin = Vmin_bat;
+
+G_plant = ss(A, B(:,1), C, D(:,1));
+
+G_plant.Offsets = struct( ...
+    'u',  0, ...
+    'x',  zeros(size(A,1),1), ...
+    'dx', B(:,2)*Vmin, ...
+    'y',  D(:,2)*Vmin);
+
+G_plant.InputName  = 'Duty';
+G_plant.OutputName = {'Vb','Ib'};
+
+G_voltage = minreal(tf(G_plant(1,1)));
+G_current = minreal(tf(G_plant(2,1)));
+
+figure;
+bode(G_voltage);
+title('Vbat / Duty');
+grid on;
+
+figure;
+bode(G_current);
+title('Ibat / Duty');
+grid on;
+
+figure;
+bode(G_voltage,'b',G_current,'r');
+legend('Voltage plant','Current plant');
+grid on;
