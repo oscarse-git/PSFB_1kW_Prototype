@@ -17,3 +17,4 @@ __pycache__/
 
 # API keys
 /BOM_Merger/api_key.txt
+*.raw
