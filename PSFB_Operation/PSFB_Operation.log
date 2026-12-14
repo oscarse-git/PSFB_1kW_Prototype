@@ -1,6 +1,6 @@
 LTspice 24.1.9 for Windows
 Circuit: C:\Users\oscar\Desktop\Uni\Master Advanced Power Electronics\Semester 3\PBL-PSFB_1kW\PSFB_Operation\PSFB_Operation.net
-Start Time: Wed Dec  2 17:59:56 2026
+Start Time: Mon Dec 14 01:01:56 2026
 solver = Normal
 Maximum thread count: 8
 tnom = 27
@@ -26,7 +26,7 @@ Direct Newton iteration for .op point succeeded.
 .step phase=160
 .step phase=170
 .step phase=180
-Total elapsed time: 33.970 seconds.
+Total elapsed time: 91.945 seconds.
 
 Files loaded:
 C:\Users\oscar\Desktop\Uni\Master Advanced Power Electronics\Semester 3\PBL-PSFB_1kW\PSFB_Operation\PSFB_Operation.net

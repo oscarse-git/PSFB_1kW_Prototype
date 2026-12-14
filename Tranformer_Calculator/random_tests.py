@@ -1,7 +1,5 @@
 import numpy as np
 
-
-
 VsW = 40
 VsB = 90
 

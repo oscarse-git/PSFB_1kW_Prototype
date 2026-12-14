@@ -82,7 +82,7 @@ def calculate_specific_transformer(name, param, path):
 def check_result(result, param, transformer):
     flag = True
     
-    if result['Aw'] < correct_transformer_Aw(transformer): flag = False
+    if result['Aw'] > correct_transformer_Aw(transformer): flag = False
     elif result['Bmax'] >= transformer['Bmax']: flag = False
 
     return flag
