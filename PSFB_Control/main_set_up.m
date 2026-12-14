@@ -131,13 +131,30 @@ e = alpha;
 % grid on;
 
 
-%% Control Parameters
+%% Parallel Controller Parameters
 w_c = 2 * pi * 40000;
 
-kp_i = w_c * L_out / Vmax_psfb
-ki_i = w_c * (R_out + R0_bat) / Vmax_psfb
-kd_i = 0;
+kp_i_p = w_c * L_out / Vmax_psfb;
+ki_i_p = w_c * (R_out + R0_bat) / Vmax_psfb;
+kd_i_p = 0;
 
-kp_v = w_c * C_out / Vmax_psfb;
-ki_v = w_c / R0_bat / Vmax_psfb;
-kd_v = 0;
+kp_v_p = w_c * C_out / Vmax_psfb;
+ki_v_p = w_c / R0_bat / Vmax_psfb;
+kd_v_p = 0;
+
+
+%% Series Controller Parameters
+
+w_vloop = 2 * pi * 4000;
+w_iloop = 2 * pi * 40000;
+damping_vloop = 0.7;
+
+kp_i_s = w_iloop * L_out / Vmax_psfb;
+ki_i_s = w_iloop * (R_out + R0_bat) / Vmax_psfb;
+kd_i_s = 0;
+
+kp_v_s = 2 * damping_vloop * w_vloop * C_out;
+ki_v_s = w_vloop^2 * C_out;
+kd_v_s = 0;
+
+
